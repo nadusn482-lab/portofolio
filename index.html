@@ -1,0 +1,1841 @@
+<!doctype html>
+<html lang="id" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Donatus Irwanto Bobi — Data Engineering, Data Science, Analytics & Network
+      Engineering
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              bgBase: "#09090B",
+              cardBase: "#121215",
+              borderSubtle: "#27272A",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #09090b;
+        color: #fafafa;
+      }
+      .bento-card {
+        position: relative;
+        background: #121215;
+        border: 1px solid #27272a;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        transition:
+          transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.25s ease;
+      }
+      .bento-card:hover {
+        transform: translateY(-3px);
+        border-color: #3f3f46;
+      }
+      .bento-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: radial-gradient(
+          600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(59, 130, 246, 0.35),
+          transparent 40%
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .bento-card:hover::before {
+        opacity: 1;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #09090b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-blue-500/30 selection:text-blue-200">
+    <!-- Mobile Top Header (Hanya tampil di layar < lg) -->
+    <header
+      class="lg:hidden sticky top-0 z-40 h-16 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-md px-5 flex items-center justify-between"
+    >
+      <div class="flex items-center gap-3">
+        <div
+          class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 p-[1px]"
+        >
+          <div
+            class="w-full h-full rounded-[11px] bg-zinc-950 flex items-center justify-center font-mono text-xs font-bold text-white"
+          >
+            DB
+          </div>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-white leading-tight">
+            Donatus Irwanto Bobi
+          </div>
+          <div
+            class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5"
+          >
+            <span
+              class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
+            ></span>
+            Open to Work
+          </div>
+        </div>
+      </div>
+
+      <button
+        onclick="toggleMobileSidebar()"
+        aria-label="Buka Menu Navigasi"
+        class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Backdrop Overlay untuk Mobile Drawer -->
+    <div
+      id="sidebar-backdrop"
+      onclick="closeMobileSidebar()"
+      class="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs hidden lg:hidden"
+    ></div>
+
+    <!-- STICKY LEFT SIDEBAR (Desktop Fixed + Mobile Slide-Over Drawer) -->
+    <aside
+      id="left-sidebar"
+      class="fixed top-0 left-0 z-50 h-screen w-72 bg-[#0C0C0F] border-r border-zinc-800/80 flex flex-col justify-between p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out overflow-y-auto"
+    >
+      <div class="space-y-7">
+        <!-- Blok 1: Identitas & Status Ketersediaan -->
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div
+                class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 via-cyan-400 to-emerald-400 p-[1.5px] shrink-0 shadow-lg shadow-blue-500/10"
+              >
+                <div
+                  class="w-full h-full rounded-[14.5px] bg-zinc-950 flex items-center justify-center font-mono text-sm font-bold text-white tracking-wider"
+                >
+                  DIB
+                </div>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-white leading-snug">
+                  Donatus Irwanto Bobi
+                </h2>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Data & Network Engineer
+                </p>
+              </div>
+            </div>
+
+            <!-- Tombol Tutup di Mobile -->
+            <button
+              onclick="closeMobileSidebar()"
+              class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-300 w-full"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+            ></span>
+            <span>Open to Work / Freelance</span>
+          </div>
+        </div>
+
+        <!-- Blok 2: Navigasi Utama (Scroll-Spy) -->
+        <div class="space-y-2">
+          <div
+            class="px-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500"
+          >
+            Navigasi Portofolio
+          </div>
+          <nav class="space-y-1 text-xs font-medium">
+            <a
+              href="#hero"
+              data-nav="hero"
+              onclick="closeMobileSidebar()"
+              class="sidebar-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl bg-zinc-900 text-white border border-zinc-800 transition"
+            >
+              <span class="flex items-center gap-2.5">
+                <span class="font-mono text-[11px] text-blue-400">01</span>
+                <span>Ringkasan Profil</span>
+              </span>
+            </a>
+
+            <a
+              href="#proyek"
+              data-nav="proyek"
+              onclick="closeMobileSidebar()"
+              class="sidebar-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-900/60 border border-transparent transition"
+            >
+              <span class="flex items-center gap-2.5">
+                <span class="font-mono text-[11px] text-zinc-500">02</span>
+                <span>Proyek & Sandbox</span>
+              </span>
+              <span
+                class="px-2 py-0.5 text-[10px] font-mono rounded-md bg-zinc-800/90 text-zinc-300"
+                >4</span
+              >
+            </a>
+
+            <a
+              href="#sertifikat"
+              data-nav="sertifikat"
+              onclick="closeMobileSidebar()"
+              class="sidebar-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-900/60 border border-transparent transition"
+            >
+              <span class="flex items-center gap-2.5">
+                <span class="font-mono text-[11px] text-zinc-500">03</span>
+                <span>Sertifikasi</span>
+              </span>
+              <span
+                class="px-2 py-0.5 text-[10px] font-mono rounded-md bg-zinc-800/90 text-zinc-300"
+                >4</span
+              >
+            </a>
+
+            <a
+              href="#stack"
+              data-nav="stack"
+              onclick="closeMobileSidebar()"
+              class="sidebar-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-900/60 border border-transparent transition"
+            >
+              <span class="flex items-center gap-2.5">
+                <span class="font-mono text-[11px] text-zinc-500">04</span>
+                <span>Tech Stack</span>
+              </span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Blok 3: Quick Domain Filter untuk Rekruter -->
+        <div class="space-y-2.5 pt-2 border-t border-zinc-800/80">
+          <div class="px-2 flex items-center justify-between">
+            <span
+              class="text-[10px] font-mono uppercase tracking-wider text-zinc-500"
+            >
+              Filter Bidang Keahlian
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
+            <button
+              onclick="quickFilterFromSidebar('all')"
+              id="side-filter-all"
+              class="side-filter-btn px-2.5 py-2 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/30 text-left transition"
+            >
+              ● Semua (4)
+            </button>
+            <button
+              onclick="quickFilterFromSidebar('de')"
+              id="side-filter-de"
+              class="side-filter-btn px-2.5 py-2 rounded-lg bg-zinc-900/70 text-zinc-400 hover:text-white border border-zinc-800/80 text-left transition"
+            >
+              Data Eng
+            </button>
+            <button
+              onclick="quickFilterFromSidebar('ds')"
+              id="side-filter-ds"
+              class="side-filter-btn px-2.5 py-2 rounded-lg bg-zinc-900/70 text-zinc-400 hover:text-white border border-zinc-800/80 text-left transition"
+            >
+              Data Sci
+            </button>
+            <button
+              onclick="quickFilterFromSidebar('da')"
+              id="side-filter-da"
+              class="side-filter-btn px-2.5 py-2 rounded-lg bg-zinc-900/70 text-zinc-400 hover:text-white border border-zinc-800/80 text-left transition"
+            >
+              Analytics
+            </button>
+            <button
+              onclick="quickFilterFromSidebar('net')"
+              id="side-filter-net"
+              class="side-filter-btn col-span-2 px-2.5 py-2 rounded-lg bg-zinc-900/70 text-zinc-400 hover:text-white border border-zinc-800/80 text-left transition"
+            >
+              Network Engineering
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blok 4: Tombol Aksi Utama (CTA Rekruter) -->
+      <div class="space-y-2.5 pt-6 border-t border-zinc-800/80 mt-6">
+        <a
+          href="#sertifikat"
+          onclick="closeMobileSidebar()"
+          class="w-full py-2.5 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+          <span>Lihat Kredensial & CV</span>
+        </a>
+
+        <button
+          onclick="copyEmail()"
+          class="w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-mono transition flex items-center justify-between"
+        >
+          <span class="truncate">halo@domainkamu.com</span>
+          <svg
+            class="w-3.5 h-3.5 text-zinc-400 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+            ></path>
+          </svg>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-[11px]">
+          <a
+            href="https://github.com"
+            target="_blank"
+            class="py-1.5 px-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-900 border border-zinc-800/90 text-zinc-400 hover:text-white text-center transition"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            class="py-1.5 px-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-900 border border-zinc-800/90 text-zinc-400 hover:text-white text-center transition"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA (Bergeser ke kanan lg:pl-72 agar sejajar dengan Sticky Left Sidebar) -->
+    <div class="lg:pl-72">
+      <main class="max-w-5xl mx-auto px-6 sm:px-10 py-12 lg:py-16 space-y-24">
+        <!-- Hero Section -->
+        <section id="hero" class="scroll-mt-24 max-w-3xl space-y-6">
+          <div
+            class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-400"
+          >
+            <span class="text-emerald-400">●</span> Data Engineering • Data
+            Science • Data Analytics • Network Engineering
+          </div>
+          <h1
+            class="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-white leading-[1.12]"
+          >
+            Merancang pipeline data cerdas &
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400"
+              >infrastruktur jaringan andal.</span
+            >
+          </h1>
+          <p
+            class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl"
+          >
+            Halo, saya
+            <strong class="text-zinc-200 font-medium"
+              >Donatus Irwanto Bobi</strong
+            >. Ruang pamer interaktif ini berisi proyek-proyek eksplorasi dan
+            solusi end-to-end di bidang Data & Networking. Klik setiap kartu
+            proyek untuk menjalankan
+            <span class="text-zinc-200">Live Sandbox Demo</span> secara
+            langsung.
+          </p>
+
+          <!-- Ringkasan 3 Metrik Cepat untuk Rekruter -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg pt-1">
+            <div
+              class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/80"
+            >
+              <div class="text-xl sm:text-2xl font-bold text-white font-mono">
+                4
+              </div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">
+                Proyek End-to-End
+              </div>
+            </div>
+            <div
+              class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/80"
+            >
+              <div
+                class="text-xl sm:text-2xl font-bold text-cyan-400 font-mono"
+              >
+                4
+              </div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">
+                Sertifikasi Resmi
+              </div>
+            </div>
+            <div
+              class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/80"
+            >
+              <div
+                class="text-xl sm:text-2xl font-bold text-emerald-400 font-mono"
+              >
+                4
+              </div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">Domain Teknis</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#proyek"
+              class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition shadow-lg shadow-blue-600/20"
+            >
+              Eksplorasi Demo Proyek
+            </a>
+            <a
+              href="#sertifikat"
+              class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-sm font-medium transition"
+            >
+              Lihat 4 Sertifikasi
+            </a>
+          </div>
+        </section>
+
+        <!-- Bento Grid Showcase (4 Domain Utama) -->
+        <section id="proyek" class="scroll-mt-24 space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-2xl font-semibold tracking-tight">
+                Showcase Proyek & Live Sandbox
+              </h2>
+              <p class="text-sm text-zinc-400 mt-1">
+                Filter berdasarkan bidang keahlian atau klik kartu untuk mencoba
+                simulasi langsung.
+              </p>
+            </div>
+            <div
+              class="flex flex-wrap gap-1.5 bg-zinc-900/90 p-1 rounded-xl border border-zinc-800 text-xs font-mono"
+            >
+              <button
+                onclick="filterProjects('all')"
+                id="filter-all"
+                class="px-3 py-1.5 rounded-lg bg-zinc-800 text-white transition"
+              >
+                Semua (4)
+              </button>
+              <button
+                onclick="filterProjects('de')"
+                id="filter-de"
+                class="px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white transition"
+              >
+                Data Eng
+              </button>
+              <button
+                onclick="filterProjects('ds')"
+                id="filter-ds"
+                class="px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white transition"
+              >
+                Data Science
+              </button>
+              <button
+                onclick="filterProjects('da')"
+                id="filter-da"
+                class="px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white transition"
+              >
+                Data Analyst
+              </button>
+              <button
+                onclick="filterProjects('net')"
+                id="filter-net"
+                class="px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white transition"
+              >
+                Networking
+              </button>
+            </div>
+          </div>
+
+          <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <!-- KARTU 1: DATA ENGINEERING -->
+            <div
+              data-domain="de"
+              onclick="openProjectModal('de')"
+              class="project-item bento-card md:col-span-7 p-6 sm:p-8 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2.5 py-1 text-xs font-mono rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                    >DATA ENGINEERING • ETL PIPELINE</span
+                  >
+                  <span
+                    class="text-xs font-mono text-zinc-500 group-hover:text-blue-400 transition"
+                    >Buka Live Sandbox ↗</span
+                  >
+                </div>
+                <h3 class="text-2xl font-semibold text-white">
+                  StreamFlow — Automated ETL & Data Warehouse
+                </h3>
+                <p class="text-sm text-zinc-400">
+                  Arsitektur ingestion data real-time dari Kafka menuju Data
+                  Warehouse dengan validasi skema otomatis dan orkestrasi
+                  Airflow.
+                </p>
+              </div>
+
+              <div
+                onclick="event.stopPropagation()"
+                class="my-6 p-4 rounded-xl bg-zinc-950 border border-zinc-800/90 space-y-3"
+              >
+                <div
+                  class="flex items-center justify-between text-[11px] font-mono text-zinc-400"
+                >
+                  <span>PIPELINE STATUS: ACTIVE</span>
+                  <span class="text-emerald-400"
+                    >Throughput: 12.4k rows/sec</span
+                  >
+                </div>
+                <div
+                  class="grid grid-cols-3 gap-2 items-center text-center font-mono text-xs pt-1"
+                >
+                  <div
+                    class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300"
+                  >
+                    <div class="text-[10px] text-zinc-500">SOURCE</div>
+                    Kafka / API
+                  </div>
+                  <div
+                    class="p-2.5 rounded-lg bg-blue-950/40 border border-blue-500/30 text-blue-300"
+                  >
+                    <div class="text-[10px] text-blue-400">TRANSFORM</div>
+                    Spark / dbt
+                  </div>
+                  <div
+                    class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-300"
+                  >
+                    <div class="text-[10px] text-zinc-500">WAREHOUSE</div>
+                    BigQuery / PG
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >Python</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >Apache Airflow</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >dbt</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >PostgreSQL</span
+                >
+              </div>
+            </div>
+
+            <!-- KARTU 2: NETWORK ENGINEERING -->
+            <div
+              data-domain="net"
+              onclick="openProjectModal('net')"
+              class="project-item bento-card md:col-span-5 p-6 sm:p-8 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                    >NETWORK ENGINEERING • CISCO</span
+                  >
+                  <span
+                    class="text-xs font-mono text-zinc-500 group-hover:text-cyan-400 transition"
+                    >Simulasi CLI ↗</span
+                  >
+                </div>
+                <h3 class="text-xl font-semibold text-white">
+                  NetGuard — Enterprise VLAN & BGP Topology
+                </h3>
+                <p class="text-sm text-zinc-400">
+                  Desain jaringan redundan multi-site dengan segmentasi VLAN,
+                  OSPF/BGP failover, dan otomasi konfigurasi via Python Netmiko.
+                </p>
+              </div>
+
+              <div
+                class="my-6 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs space-y-1.5"
+              >
+                <div class="text-zinc-500">R1-CORE# show ip bgp summary</div>
+                <div class="text-cyan-400">
+                  Neighbor 10.255.1.2 AS 65002 Up/Down: 42d18h
+                </div>
+                <div class="text-emerald-400">
+                  State/PfxRcd: 128 routes (Active)
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >Cisco IOS</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >OSPF / BGP</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >Netmiko</span
+                >
+              </div>
+            </div>
+
+            <!-- KARTU 3: DATA SCIENCE -->
+            <div
+              data-domain="ds"
+              onclick="openProjectModal('ds')"
+              class="project-item bento-card md:col-span-5 p-6 sm:p-8 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2.5 py-1 text-xs font-mono rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20"
+                    >DATA SCIENCE • ML MODEL</span
+                  >
+                  <span
+                    class="text-xs font-mono text-zinc-500 group-hover:text-purple-400 transition"
+                    >Uji Model ↗</span
+                  >
+                </div>
+                <h3 class="text-xl font-semibold text-white">
+                  ChurnPredict — Customer Retention ML
+                </h3>
+                <p class="text-sm text-zinc-400">
+                  Model klasifikasi XGBoost untuk memprediksi risiko pelanggan
+                  berhenti berlangganan beserta skor faktor penyebabnya.
+                </p>
+              </div>
+
+              <div
+                class="my-6 p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2.5 font-mono text-xs"
+              >
+                <div class="flex justify-between">
+                  <span class="text-zinc-400">ROC-AUC Score</span>
+                  <span class="text-purple-400 font-semibold">0.914</span>
+                </div>
+                <div
+                  class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden"
+                >
+                  <div class="h-full bg-purple-500 w-[91%] rounded-full"></div>
+                </div>
+                <div class="text-[11px] text-zinc-500 pt-1">
+                  Top Feature: Tenure, Support Tickets, Monthly Charge
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >Scikit-Learn</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >XGBoost</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >FastAPI</span
+                >
+              </div>
+            </div>
+
+            <!-- KARTU 4: DATA ANALYST -->
+            <div
+              data-domain="da"
+              onclick="openProjectModal('da')"
+              class="project-item bento-card md:col-span-7 p-6 sm:p-8 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2.5 py-1 text-xs font-mono rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                    >DATA ANALYTICS • BI DASHBOARD</span
+                  >
+                  <span
+                    class="text-xs font-mono text-zinc-500 group-hover:text-emerald-400 transition"
+                    >Buka Dashboard ↗</span
+                  >
+                </div>
+                <h3 class="text-xl font-semibold text-white">
+                  RetailPulse — Cohort & Sales Performance BI
+                </h3>
+                <p class="text-sm text-zinc-400 max-w-xl">
+                  Analisis retensi kohort, segmentasi pelanggan RFM, dan
+                  pemantauan KPI penjualan regional secara interaktif.
+                </p>
+              </div>
+
+              <div
+                onclick="event.stopPropagation()"
+                class="my-6 p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3"
+              >
+                <div
+                  class="flex items-center justify-between text-xs font-mono"
+                >
+                  <span class="text-zinc-400"
+                    >INTERACTIVE KPI: REGIONAL REVENUE</span
+                  >
+                  <div
+                    class="flex gap-1 bg-zinc-900 p-1 rounded-lg border border-zinc-800"
+                  >
+                    <button
+                      onclick="updateAnalystChart('q1')"
+                      id="btn-q1"
+                      class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] transition"
+                    >
+                      Q1-Q2
+                    </button>
+                    <button
+                      onclick="updateAnalystChart('q3')"
+                      id="btn-q3"
+                      class="px-2 py-0.5 rounded text-zinc-400 hover:text-white text-[11px] transition"
+                    >
+                      Q3-Q4
+                    </button>
+                  </div>
+                </div>
+                <div id="analyst-bars" class="h-20 flex items-end gap-2 pt-2">
+                  <div
+                    class="w-full bg-emerald-500/40 rounded-t transition-all duration-300"
+                    style="height: 55%"
+                  ></div>
+                  <div
+                    class="w-full bg-emerald-500/55 rounded-t transition-all duration-300"
+                    style="height: 70%"
+                  ></div>
+                  <div
+                    class="w-full bg-emerald-500/70 rounded-t transition-all duration-300"
+                    style="height: 62%"
+                  ></div>
+                  <div
+                    class="w-full bg-emerald-500/85 rounded-t transition-all duration-300"
+                    style="height: 85%"
+                  ></div>
+                  <div
+                    class="w-full bg-emerald-500 rounded-t transition-all duration-300"
+                    style="height: 95%"
+                  ></div>
+                </div>
+                <div
+                  class="flex justify-between text-xs font-mono border-t border-zinc-800/80 pt-2"
+                >
+                  <span class="text-zinc-500">Conversion Rate</span>
+                  <span id="analyst-kpi-val" class="text-emerald-400"
+                    >4.82% (+0.9% YoY)</span
+                  >
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >SQL</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >Python Pandas</span
+                >
+                <span
+                  class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
+                  >Tableau / Power BI</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION KHUSUS SERTIFIKASI (4 FILE PDF DI C:\portofolio) -->
+        <section
+          id="sertifikat"
+          class="scroll-mt-24 border-t border-zinc-800/80 pt-16 space-y-8"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-end justify-between gap-2"
+          >
+            <div>
+              <span
+                class="text-xs font-mono text-blue-400 uppercase tracking-wider"
+                >Verified Credentials</span
+              >
+              <h2 class="text-2xl font-semibold tracking-tight mt-1">
+                Lisensi & Sertifikasi
+              </h2>
+              <p class="text-sm text-zinc-400 mt-1">
+                Klik kartu sertifikat untuk membuka tampilan penuh dokumen PDF
+                sertifikat.
+              </p>
+            </div>
+            <span class="font-mono text-xs text-zinc-500"
+              >4 SERTIFIKAT TERUNGGAH</span
+            >
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Sertifikat 1: Networking Basics (sertificate_Networking_Basics.pdf) -->
+            <div
+              onclick="openCertModal('cert1')"
+              class="bento-card p-5 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-bold text-xs"
+                  >
+                    CISCO
+                  </div>
+                  <span
+                    class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400"
+                    >Networking</span
+                  >
+                </div>
+                <div
+                  class="w-full h-32 rounded-xl bg-zinc-950 border border-zinc-800/80 overflow-hidden relative flex flex-col items-center justify-center p-3 text-center"
+                >
+                  <svg
+                    class="w-8 h-8 text-cyan-400/80 mb-1.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    ></path>
+                  </svg>
+                  <span
+                    class="text-[11px] font-mono text-zinc-400 truncate max-w-full"
+                    >sertificate_Networking_Basics.pdf</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-white text-base group-hover:text-cyan-400 transition"
+                  >
+                    Networking Basics Certificate
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-1">
+                    Cisco Networking Academy
+                  </p>
+                </div>
+              </div>
+              <div
+                class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500"
+              >
+                <span>PDF Document</span>
+                <span
+                  class="text-zinc-300 group-hover:translate-x-0.5 transition"
+                  >Buka PDF ↗</span
+                >
+              </div>
+            </div>
+
+            <!-- Sertifikat 2: Ethical Hacker (Ethical_Hacker.jpg.pdf) -->
+            <div
+              onclick="openCertModal('cert2')"
+              class="bento-card p-5 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 font-mono font-bold text-xs"
+                  >
+                    SEC
+                  </div>
+                  <span
+                    class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400"
+                    >Cybersecurity</span
+                  >
+                </div>
+                <div
+                  class="w-full h-32 rounded-xl bg-zinc-950 border border-zinc-800/80 overflow-hidden relative flex flex-col items-center justify-center p-3 text-center"
+                >
+                  <svg
+                    class="w-8 h-8 text-rose-400/80 mb-1.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    ></path>
+                  </svg>
+                  <span
+                    class="text-[11px] font-mono text-zinc-400 truncate max-w-full"
+                    >Ethical_Hacker.jpg.pdf</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-white text-base group-hover:text-rose-400 transition"
+                  >
+                    Ethical Hacker Certificate
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-1">
+                    Cisco / Cybersecurity Track
+                  </p>
+                </div>
+              </div>
+              <div
+                class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500"
+              >
+                <span>PDF Document</span>
+                <span
+                  class="text-zinc-300 group-hover:translate-x-0.5 transition"
+                  >Buka PDF ↗</span
+                >
+              </div>
+            </div>
+
+            <!-- Sertifikat 3: AI Agent (AI gaent.jpg .pdf) -->
+            <div
+              onclick="openCertModal('cert3')"
+              class="bento-card p-5 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 font-mono font-bold text-xs"
+                  >
+                    AI
+                  </div>
+                  <span
+                    class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400"
+                    >AI & Data</span
+                  >
+                </div>
+                <div
+                  class="w-full h-32 rounded-xl bg-zinc-950 border border-zinc-800/80 overflow-hidden relative flex flex-col items-center justify-center p-3 text-center"
+                >
+                  <svg
+                    class="w-8 h-8 text-purple-400/80 mb-1.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    ></path>
+                  </svg>
+                  <span
+                    class="text-[11px] font-mono text-zinc-400 truncate max-w-full"
+                    >AI gaent.jpg .pdf</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-white text-base group-hover:text-purple-400 transition"
+                  >
+                    AI Agent & Automation Certificate
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-1">
+                    Artificial Intelligence Track
+                  </p>
+                </div>
+              </div>
+              <div
+                class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500"
+              >
+                <span>PDF Document</span>
+                <span
+                  class="text-zinc-300 group-hover:translate-x-0.5 transition"
+                  >Buka PDF ↗</span
+                >
+              </div>
+            </div>
+
+            <!-- Sertifikat 4: Design (sertifikat design.jpg.pdf) -->
+            <div
+              onclick="openCertModal('cert4')"
+              class="bento-card p-5 cursor-pointer flex flex-col justify-between group"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-mono font-bold text-xs"
+                  >
+                    UI/UX
+                  </div>
+                  <span
+                    class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400"
+                    >Design</span
+                  >
+                </div>
+                <div
+                  class="w-full h-32 rounded-xl bg-zinc-950 border border-zinc-800/80 overflow-hidden relative flex flex-col items-center justify-center p-3 text-center"
+                >
+                  <svg
+                    class="w-8 h-8 text-amber-400/80 mb-1.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    ></path>
+                  </svg>
+                  <span
+                    class="text-[11px] font-mono text-zinc-400 truncate max-w-full"
+                    >sertifikat design.jpg.pdf</span
+                  >
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-white text-base group-hover:text-amber-400 transition"
+                  >
+                    Product & UI/UX Design Certificate
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-1">
+                    Design Specialization
+                  </p>
+                </div>
+              </div>
+              <div
+                class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500"
+              >
+                <span>PDF Document</span>
+                <span
+                  class="text-zinc-300 group-hover:translate-x-0.5 transition"
+                  >Buka PDF ↗</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tech Stack Sesuai 4 Bidang -->
+        <section
+          id="stack"
+          class="scroll-mt-24 border-t border-zinc-800/80 pt-16"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-4 space-y-2">
+              <h2 class="text-xl font-semibold">Tech Stack & Tools</h2>
+              <p class="text-sm text-zinc-400">
+                Perangkat utama untuk pengolahan data, machine learning,
+                visualisasi BI, dan rekayasa jaringan.
+              </p>
+            </div>
+            <div
+              class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs"
+            >
+              <div
+                class="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/80 space-y-2"
+              >
+                <div class="font-mono text-blue-400 font-medium">
+                  DATA ENGINEERING
+                </div>
+                <div class="text-zinc-300 leading-relaxed">
+                  Python, SQL, Apache Airflow, Apache Spark, Kafka, dbt,
+                  PostgreSQL, Docker
+                </div>
+              </div>
+              <div
+                class="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/80 space-y-2"
+              >
+                <div class="font-mono text-purple-400 font-medium">
+                  DATA SCIENCE
+                </div>
+                <div class="text-zinc-300 leading-relaxed">
+                  Scikit-Learn, XGBoost, TensorFlow/PyTorch, Jupyter, Feature
+                  Engineering, MLflow
+                </div>
+              </div>
+              <div
+                class="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/80 space-y-2"
+              >
+                <div class="font-mono text-emerald-400 font-medium">
+                  DATA ANALYTICS
+                </div>
+                <div class="text-zinc-300 leading-relaxed">
+                  Pandas, NumPy, Tableau, Power BI, Looker Studio, A/B Testing,
+                  Cohort Analysis
+                </div>
+              </div>
+              <div
+                class="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/80 space-y-2"
+              >
+                <div class="font-mono text-cyan-400 font-medium">
+                  NETWORK ENGINEERING
+                </div>
+                <div class="text-zinc-300 leading-relaxed">
+                  Cisco IOS, Routing (OSPF, BGP, EIGRP), Switching (VLAN, STP),
+                  Firewall, Netmiko, Wireshark
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer & Kontak -->
+        <footer
+          id="kontak"
+          class="border-t border-zinc-800/80 pt-12 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400"
+        >
+          <p>
+            © 2026 Donatus Irwanto Bobi — Data & Network Engineering Portfolio.
+          </p>
+          <div class="flex items-center gap-6 font-mono text-xs">
+            <a
+              href="https://github.com"
+              target="_blank"
+              class="hover:text-white transition"
+              >GitHub</a
+            >
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              class="hover:text-white transition"
+              >LinkedIn</a
+            >
+            <button
+              onclick="copyEmail()"
+              class="text-blue-400 hover:text-blue-300 transition"
+            >
+              Salin Email
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MODAL 1: LIVE SANDBOX PROYEK -->
+    <div
+      id="project-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+    >
+      <div
+        class="bg-[#121215] border border-zinc-800 w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
+      >
+        <div
+          class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/60"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              id="modal-badge"
+              class="px-2.5 py-0.5 text-xs font-mono rounded bg-blue-500/10 text-blue-400 border border-blue-500/20"
+              >CATEGORY</span
+            >
+            <h3
+              id="modal-title"
+              class="font-semibold text-white text-base sm:text-lg truncate"
+            >
+              Judul Proyek
+            </h3>
+          </div>
+          <button
+            onclick="closeProjectModal()"
+            class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="px-6 border-b border-zinc-800 flex gap-6 text-sm bg-zinc-950/30"
+        >
+          <button
+            onclick="switchModalTab('sandbox')"
+            id="tab-sandbox"
+            class="py-3 border-b-2 border-blue-500 text-white font-medium transition"
+          >
+            ⚡ Live Sandbox Demo
+          </button>
+          <button
+            onclick="switchModalTab('casestudy')"
+            id="tab-casestudy"
+            class="py-3 border-b-2 border-transparent text-zinc-400 hover:text-zinc-200 transition"
+          >
+            📄 Arsitektur & Studi Kasus
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto space-y-6 flex-1">
+          <div id="content-sandbox" class="space-y-4">
+            <div
+              class="flex items-center justify-between text-xs text-zinc-400 font-mono"
+            >
+              <span>ENVIRONMENT: INTERACTIVE SANDBOX</span>
+              <span class="text-emerald-400">● Online</span>
+            </div>
+            <div
+              id="sandbox-stage"
+              class="rounded-xl border border-zinc-800 bg-zinc-950 p-6 min-h-[260px]"
+            ></div>
+          </div>
+
+          <div
+            id="content-casestudy"
+            class="hidden space-y-6 text-sm text-zinc-300 leading-relaxed"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div
+                class="p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-1.5"
+              >
+                <h4 class="font-mono text-xs text-zinc-400 uppercase">
+                  Tantangan / Masalah
+                </h4>
+                <p id="modal-problem" class="text-zinc-200"></p>
+              </div>
+              <div
+                class="p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-1.5"
+              >
+                <h4 class="font-mono text-xs text-zinc-400 uppercase">
+                  Solusi & Hasil
+                </h4>
+                <p id="modal-solution" class="text-zinc-200"></p>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs text-zinc-400 uppercase">
+                Teknologi yang Digunakan
+              </h4>
+              <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-6 py-4 border-t border-zinc-800 bg-zinc-950/60 flex items-center justify-between"
+        >
+          <span class="text-xs font-mono text-zinc-500"
+            >Tekan ESC untuk menutup</span
+          >
+          <div class="flex items-center gap-3">
+            <a
+              id="modal-github"
+              href="#"
+              target="_blank"
+              class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-200 transition"
+            >
+              Repository GitHub
+            </a>
+            <a
+              id="modal-live"
+              href="#"
+              target="_blank"
+              class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white transition"
+            >
+              Buka Demo Penuh ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: PRATINJAU SERTIFIKAT PDF -->
+    <div
+      id="cert-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+    >
+      <div
+        class="bg-[#121215] border border-zinc-800 w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+      >
+        <div
+          class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/60"
+        >
+          <div>
+            <span
+              id="cert-modal-category"
+              class="text-xs font-mono text-cyan-400 block"
+              >VERIFIED CERTIFICATE</span
+            >
+            <h3
+              id="cert-modal-title"
+              class="text-base sm:text-lg font-semibold text-white"
+            >
+              Judul Sertifikat
+            </h3>
+          </div>
+          <button
+            onclick="closeCertModal()"
+            class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto space-y-5 flex-1">
+          <div
+            id="cert-preview-box"
+            class="w-full h-[380px] sm:h-[440px] rounded-xl border border-zinc-800 bg-zinc-950 flex items-center justify-center overflow-hidden"
+          ></div>
+
+          <div class="space-y-1.5">
+            <span class="text-xs font-mono text-zinc-400"
+              >RINGKASAN KOMPETENSI:</span
+            >
+            <p
+              id="cert-modal-skills"
+              class="text-sm text-zinc-300 leading-relaxed"
+            ></p>
+          </div>
+        </div>
+
+        <div
+          class="px-6 py-4 border-t border-zinc-800 bg-zinc-950/60 flex items-center justify-between"
+        >
+          <span id="cert-file-label" class="text-xs font-mono text-zinc-500"
+            >File Lokal</span
+          >
+          <a
+            id="cert-open-file"
+            href="#"
+            target="_blank"
+            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white transition"
+          >
+            Buka File di Tab Baru ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 border border-zinc-700 text-zinc-100 px-4 py-2.5 rounded-xl shadow-xl text-xs font-mono flex items-center gap-2"
+    >
+      <span class="text-emerald-400">✓</span> Email berhasil disalin ke
+      clipboard!
+    </div>
+
+    <script>
+      // 0. Kontrol Mobile Slide-Over Sidebar
+      const leftSidebar = document.getElementById("left-sidebar");
+      const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+
+      function toggleMobileSidebar() {
+        const isClosed = leftSidebar.classList.contains("-translate-x-full");
+        if (isClosed) {
+          leftSidebar.classList.remove("-translate-x-full");
+          sidebarBackdrop.classList.remove("hidden");
+        } else {
+          closeMobileSidebar();
+        }
+      }
+
+      function closeMobileSidebar() {
+        leftSidebar.classList.add("-translate-x-full");
+        sidebarBackdrop.classList.add("hidden");
+      }
+
+      // 0b. Scroll-Spy Auto-Highlight Menu Sidebar saat Halaman Digulir
+      const navSections = ["hero", "proyek", "sertifikat", "stack"];
+      const navLinks = document.querySelectorAll(".sidebar-nav-link");
+
+      function updateActiveSidebarLink() {
+        let currentSection = "hero";
+        const scrollPosition = window.scrollY + 180;
+
+        navSections.forEach((secId) => {
+          const el = document.getElementById(secId);
+          if (el && el.offsetTop <= scrollPosition) {
+            currentSection = secId;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const target = link.getAttribute("data-nav");
+          const numSpan = link.querySelector("span > span:first-child");
+          if (target === currentSection) {
+            link.className =
+              "sidebar-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl bg-zinc-900 text-white border border-zinc-800 transition";
+            if (numSpan)
+              numSpan.className = "font-mono text-[11px] text-blue-400";
+          } else {
+            link.className =
+              "sidebar-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-900/60 border border-transparent transition";
+            if (numSpan)
+              numSpan.className = "font-mono text-[11px] text-zinc-500";
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveSidebarLink, {
+        passive: true,
+      });
+      window.addEventListener("load", updateActiveSidebarLink);
+
+      // 1. Efek Radial Glow mengikuti kursor
+      document.querySelectorAll(".bento-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 2. Filter Kategori Proyek (Sinkron antara Sidebar & Header Proyek)
+      function filterProjects(domain) {
+        const items = document.querySelectorAll(".project-item");
+        const buttons = ["all", "de", "ds", "da", "net"];
+
+        buttons.forEach((b) => {
+          const btn = document.getElementById(`filter-${b}`);
+          if (btn) {
+            btn.className =
+              b === domain
+                ? "px-3 py-1.5 rounded-lg bg-zinc-800 text-white transition"
+                : "px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white transition";
+          }
+
+          const sideBtn = document.getElementById(`side-filter-${b}`);
+          if (sideBtn) {
+            const spanClass = b === "net" ? "col-span-2 " : "";
+            sideBtn.className =
+              b === domain
+                ? `side-filter-btn ${spanClass}px-2.5 py-2 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/30 text-left transition`
+                : `side-filter-btn ${spanClass}px-2.5 py-2 rounded-lg bg-zinc-900/70 text-zinc-400 hover:text-white border border-zinc-800/80 text-left transition`;
+          }
+        });
+
+        items.forEach((item) => {
+          item.style.display =
+            domain === "all" || item.dataset.domain === domain
+              ? "flex"
+              : "none";
+        });
+      }
+
+      function quickFilterFromSidebar(domain) {
+        filterProjects(domain);
+        closeMobileSidebar();
+        const proyekSection = document.getElementById("proyek");
+        if (proyekSection) {
+          proyekSection.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      // 3. Interaksi Mini Chart Data Analyst
+      function updateAnalystChart(quarter) {
+        const bars = document.getElementById("analyst-bars").children;
+        const val = document.getElementById("analyst-kpi-val");
+        const btnQ1 = document.getElementById("btn-q1");
+        const btnQ3 = document.getElementById("btn-q3");
+
+        const heights =
+          quarter === "q1" ? [55, 70, 62, 85, 95] : [68, 74, 88, 92, 100];
+        Array.from(bars).forEach(
+          (bar, i) => (bar.style.height = `${heights[i]}%`),
+        );
+
+        if (quarter === "q1") {
+          btnQ1.className =
+            "px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] transition";
+          btnQ3.className =
+            "px-2 py-0.5 rounded text-zinc-400 hover:text-white text-[11px] transition";
+          val.textContent = "4.82% (+0.9% YoY)";
+        } else {
+          btnQ3.className =
+            "px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] transition";
+          btnQ1.className =
+            "px-2 py-0.5 rounded text-zinc-400 hover:text-white text-[11px] transition";
+          val.textContent = "5.64% (+1.4% YoY)";
+        }
+      }
+
+      // 4. Data Proyek & Simulasi Sandbox
+      const projectsData = {
+        de: {
+          badge: "DATA ENGINEERING",
+          title: "StreamFlow — Automated ETL & Data Warehouse",
+          problem:
+            "Data transaksi mentah dari berbagai sumber masih terpisah dalam format JSON/CSV tanpa validasi skema, menyebabkan keterlambatan laporan harian.",
+          solution:
+            "Membangun pipeline ELT otomatis menggunakan Airflow dan dbt yang memvalidasi kualitas data dan memuatnya ke Data Warehouse setiap 15 menit.",
+          tags: ["Python", "Apache Airflow", "dbt", "PostgreSQL", "Docker"],
+          github: "https://github.com",
+          live: "https://example.com",
+          sandboxHTML: `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-white">Simulasi Eksekusi DAG Pipeline</span>
+                <button onclick="runEtlSimulation()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-mono text-white transition">▶ Jalankan Pipeline</button>
+              </div>
+              <div id="etl-log" class="p-4 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300 space-y-1.5">
+                <div class="text-zinc-500">[IDLE] Klik "Jalankan Pipeline" untuk menguji proses Extract -> Transform -> Load...</div>
+              </div>
+            </div>
+          `,
+        },
+        net: {
+          badge: "NETWORK ENGINEERING",
+          title: "NetGuard — Enterprise VLAN & BGP Topology",
+          problem:
+            "Konfigurasi manual pada puluhan router & switch rentan terhadap human-error serta tidak memiliki jalur failover otomatis saat link ISP utama terputus.",
+          solution:
+            "Merancang topologi redundan berbasis OSPF/BGP dengan HSRP serta skrip Python Netmiko untuk audit dan backup konfigurasi otomatis.",
+          tags: ["Cisco IOS", "OSPF / BGP", "VLAN & STP", "Python Netmiko"],
+          github: "https://github.com",
+          live: "https://example.com",
+          sandboxHTML: `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-medium text-white">Cisco IOS Diagnostic Terminal</span>
+                <div class="flex gap-2 font-mono text-xs">
+                  <button onclick="runCiscoCmd('vlan')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-cyan-400">show vlan brief</button>
+                  <button onclick="runCiscoCmd('route')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-cyan-400">show ip route</button>
+                </div>
+              </div>
+              <pre id="cisco-terminal" class="p-4 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-emerald-400 overflow-x-auto">SW-CORE-01# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+10   MGMT_INFRA                       active    Gi0/1, Gi0/2
+20   DATA_SERVER_FARM                 active    Gi0/3, Gi0/4
+30   CORP_USER_LAN                    active    Gi0/5, Gi0/6</pre>
+            </div>
+          `,
+        },
+        ds: {
+          badge: "DATA SCIENCE",
+          title: "ChurnPredict — Customer Retention ML",
+          problem:
+            "Tingkat churn pelanggan meningkat 14% per kuartal tanpa adanya sistem peringatan dini bagi tim retensi.",
+          solution:
+            "Melatih model XGBoost dengan hyperparameter tuning dan SHAP explainability untuk memprediksi probabilitas churn setiap pelanggan.",
+          tags: ["Python", "Scikit-Learn", "XGBoost", "SHAP", "FastAPI"],
+          github: "https://github.com",
+          live: "https://example.com",
+          sandboxHTML: `
+            <div class="space-y-4">
+              <p class="text-sm text-zinc-300">Simulasi Inferensi Model Prediksi Churn Pelanggan:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                <div>
+                  <label class="text-zinc-400 block mb-1">Lama Berlangganan (Bulan)</label>
+                  <input id="ds-tenure" type="number" value="4" min="1" max="72" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                  <label class="text-zinc-400 block mb-1">Tiket Komplain (30 Hari Terakhir)</label>
+                  <input id="ds-tickets" type="number" value="3" min="0" max="15" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-white">
+                </div>
+              </div>
+              <button onclick="predictChurn()" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-medium text-white transition">Hitung Probabilitas Churn</button>
+              <div id="ds-result" class="p-3.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200">
+                Hasil Prediksi: <span class="text-rose-400 font-semibold">Risiko Tinggi (78.4%)</span> — Rekomendasi: Tawarkan diskon retensi.
+              </div>
+            </div>
+          `,
+        },
+        da: {
+          badge: "DATA ANALYTICS",
+          title: "RetailPulse — Cohort & Sales Performance BI",
+          problem:
+            "Tim bisnis kesulitan mengidentifikasi segmen produk yang menyumbang margin tertinggi dan bulan di mana retensi pembeli mulai turun.",
+          solution:
+            "Menyusun dashboard interaktif berbasis kueri SQL analitik (Window Functions) dan segmentasi RFM untuk memandu strategi promo.",
+          tags: ["SQL", "Python Pandas", "Tableau", "Power BI"],
+          github: "https://github.com",
+          live: "https://example.com",
+          sandboxHTML: `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-white">Segmentasi Pelanggan RFM</span>
+                <select onchange="filterRfm(this.value)" class="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-1.5 text-xs font-mono text-zinc-200">
+                  <option value="all">Semua Segmen</option>
+                  <option value="Champions">Champions</option>
+                  <option value="At Risk">At Risk</option>
+                </select>
+              </div>
+              <table class="w-full text-left text-xs font-mono">
+                <thead class="text-zinc-500 border-b border-zinc-800">
+                  <tr><th class="pb-2">Segmen</th><th class="pb-2">Total User</th><th class="pb-2">Avg. Order Value</th></tr>
+                </thead>
+                <tbody id="rfm-tbody" class="divide-y divide-zinc-800/60 text-zinc-300">
+                  <tr data-seg="Champions"><td class="py-2 text-emerald-400">Champions</td><td>1.420</td><td>Rp 1.850.000</td></tr>
+                  <tr data-seg="At Risk"><td class="py-2 text-amber-400">At Risk</td><td>640</td><td>Rp 720.000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+        },
+      };
+
+      // 5. Data 4 Sertifikat PDF (Cocok persis dengan nama file di C:\portofolio)
+      const certsData = {
+        cert1: {
+          category: "NETWORK ENGINEERING • CISCO",
+          title: "Networking Basics Certificate",
+          file: "sertificate_Networking_Basics.pdf",
+          skills:
+            "Network Fundamentals, IP Connectivity, Routing & Switching, Konfigurasi Perangkat Jaringan Cisco, dan Troubleshooting Infrastruktur.",
+        },
+        cert2: {
+          category: "CYBERSECURITY • CISCO",
+          title: "Ethical Hacker Certificate",
+          file: "Ethical_Hacker.jpg.pdf",
+          skills:
+            "Penetration Testing, Vulnerability Assessment, Network Security Monitoring, Eksploitasi Sistem & Mitigasi Ancaman Siber.",
+        },
+        cert3: {
+          category: "ARTIFICIAL INTELLIGENCE",
+          title: "AI Agent & Automation Certificate",
+          file: "AI gaent.jpg .pdf",
+          skills:
+            "Perancangan AI Agent, Prompt Engineering, Otomasi Alur Kerja Berbasis LLM, dan Integrasi Pipeline Data Cerdas.",
+        },
+        cert4: {
+          category: "PRODUCT & UI/UX DESIGN",
+          title: "Product & UI/UX Design Certificate",
+          file: "sertifikat design.jpg.pdf",
+          skills:
+            "Perancangan Antarmuka Pengguna (UI), Pengalaman Pengguna (UX), Wireframing, Prototyping, dan Sistem Desain.",
+        },
+      };
+
+      // 6. Kontrol Modal Proyek
+      const modal = document.getElementById("project-modal");
+      function openProjectModal(key) {
+        const data = projectsData[key];
+        if (!data) return;
+        document.getElementById("modal-badge").textContent = data.badge;
+        document.getElementById("modal-title").textContent = data.title;
+        document.getElementById("modal-problem").textContent = data.problem;
+        document.getElementById("modal-solution").textContent = data.solution;
+        document.getElementById("sandbox-stage").innerHTML = data.sandboxHTML;
+        document.getElementById("modal-github").href = data.github;
+        document.getElementById("modal-live").href = data.live;
+        document.getElementById("modal-tags").innerHTML = data.tags
+          .map(
+            (t) =>
+              `<span class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 text-zinc-300 border border-zinc-800">${t}</span>`,
+          )
+          .join("");
+        switchModalTab("sandbox");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+      function closeProjectModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      function switchModalTab(tab) {
+        const isSandbox = tab === "sandbox";
+        document
+          .getElementById("content-sandbox")
+          .classList.toggle("hidden", !isSandbox);
+        document
+          .getElementById("content-casestudy")
+          .classList.toggle("hidden", isSandbox);
+        document.getElementById("tab-sandbox").className = isSandbox
+          ? "py-3 border-b-2 border-blue-500 text-white font-medium transition"
+          : "py-3 border-b-2 border-transparent text-zinc-400 hover:text-zinc-200 transition";
+        document.getElementById("tab-casestudy").className = !isSandbox
+          ? "py-3 border-b-2 border-blue-500 text-white font-medium transition"
+          : "py-3 border-b-2 border-transparent text-zinc-400 hover:text-zinc-200 transition";
+      }
+
+      // 7. Kontrol Modal Sertifikat PDF
+      const certModal = document.getElementById("cert-modal");
+      function openCertModal(key) {
+        const c = certsData[key];
+        if (!c) return;
+        document.getElementById("cert-modal-category").textContent = c.category;
+        document.getElementById("cert-modal-title").textContent = c.title;
+        document.getElementById("cert-modal-skills").textContent = c.skills;
+        document.getElementById("cert-file-label").textContent =
+          `File: ${c.file}`;
+        document.getElementById("cert-open-file").href = encodeURI(c.file);
+
+        const previewBox = document.getElementById("cert-preview-box");
+        previewBox.innerHTML = `<embed src="${encodeURI(c.file)}" type="application/pdf" class="w-full h-full" />`;
+
+        certModal.classList.remove("hidden");
+        certModal.classList.add("flex");
+      }
+      function closeCertModal() {
+        certModal.classList.add("hidden");
+        certModal.classList.remove("flex");
+      }
+
+      // 8. Fungsi Interaktif dalam Sandbox
+      function runEtlSimulation() {
+        const log = document.getElementById("etl-log");
+        log.innerHTML = `<div class="text-blue-400">[EXTRACT] Mengambil 15.420 baris dari REST API & Kafka topic...</div>`;
+        setTimeout(() => {
+          log.innerHTML += `<div class="text-amber-400">[TRANSFORM] Validasi skema & deduplikasi via dbt selesai (0 error).</div>`;
+        }, 600);
+        setTimeout(() => {
+          log.innerHTML += `<div class="text-emerald-400">[LOAD] Berhasil dimuat ke Data Warehouse dalam 1.24 detik.</div>`;
+        }, 1200);
+      }
+
+      function runCiscoCmd(cmd) {
+        const term = document.getElementById("cisco-terminal");
+        term.textContent =
+          cmd === "vlan"
+            ? `SW-CORE-01# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+10   MGMT_INFRA                       active    Gi0/1, Gi0/2
+20   DATA_SERVER_FARM                 active    Gi0/3, Gi0/4
+30   CORP_USER_LAN                    active    Gi0/5, Gi0/6`
+            : `R1-CORE# show ip route ospf
+O    10.10.20.0/24 [110/2] via 172.16.0.2, 14:22:10, GigabitEthernet0/0
+O IA 10.10.30.0/24 [110/3] via 172.16.0.2, 14:22:10, GigabitEthernet0/0`;
+      }
+
+      function predictChurn() {
+        const tenure = Number(document.getElementById("ds-tenure").value) || 1;
+        const tickets =
+          Number(document.getElementById("ds-tickets").value) || 0;
+        const score = Math.min(
+          96,
+          Math.max(8, Math.round(tickets * 18 + 50 / tenure)),
+        );
+        const risk =
+          score >= 60
+            ? `<span class="text-rose-400 font-semibold">Risiko Tinggi (${score}%)</span>`
+            : `<span class="text-emerald-400 font-semibold">Risiko Rendah (${score}%)</span>`;
+        document.getElementById("ds-result").innerHTML =
+          `Hasil Prediksi: ${risk}`;
+      }
+
+      function filterRfm(seg) {
+        document.querySelectorAll("#rfm-tbody tr").forEach((r) => {
+          r.style.display =
+            seg === "all" || r.dataset.seg === seg ? "" : "none";
+        });
+      }
+
+      // Tutup Modal & Drawer via ESC / Backdrop
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeProjectModal();
+          closeCertModal();
+          closeMobileSidebar();
+        }
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+      certModal.addEventListener("click", (e) => {
+        if (e.target === certModal) closeCertModal();
+      });
+
+      // Salin Email
+      function copyEmail() {
+        navigator.clipboard.writeText("halo@domainkamu.com");
+        const toast = document.getElementById("toast");
+        toast.classList.remove("translate-y-20", "opacity-0");
+        setTimeout(
+          () => toast.classList.add("translate-y-20", "opacity-0"),
+          2500,
+        );
+      }
+    </script>
+  </body>
+</html>
